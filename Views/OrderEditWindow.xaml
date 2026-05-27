@@ -1,0 +1,58 @@
+<Window x:Class="ShoeStoreApp.OrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="620" Height="480"
+        WindowStartupLocation="CenterOwner"
+        Background="White"
+        FontFamily="{StaticResource AppFont}"
+        FontSize="13"
+        ResizeMode="NoResize">
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="160"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Номер" Style="{StaticResource FormLabel}"/>
+        <TextBox x:Name="NumberBox" Grid.Row="0" Grid.Column="1" Style="{StaticResource FormTextBox}"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Артикулы и кол-во" Style="{StaticResource FormLabel}"/>
+        <TextBox x:Name="ItemsBox" Grid.Row="1" Grid.Column="1" Style="{StaticResource FormTextBox}"
+                 ToolTip="Формат: А112Т4, 2, F635R4, 1"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Дата заказа" Style="{StaticResource FormLabel}"/>
+        <DatePicker x:Name="OrderDatePicker" Grid.Row="2" Grid.Column="1" Margin="0,0,0,8"/>
+
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Дата доставки" Style="{StaticResource FormLabel}"/>
+        <DatePicker x:Name="DeliveryDatePicker" Grid.Row="3" Grid.Column="1" Margin="0,0,0,8"/>
+
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Пункт выдачи" Style="{StaticResource FormLabel}"/>
+        <ComboBox x:Name="PickupBox" Grid.Row="4" Grid.Column="1" Height="28" Margin="0,0,0,8"
+                  DisplayMemberPath="Address"/>
+
+        <TextBlock Grid.Row="5" Grid.Column="0" Text="Клиент" Style="{StaticResource FormLabel}"/>
+        <TextBox x:Name="ClientBox" Grid.Row="5" Grid.Column="1" Style="{StaticResource FormTextBox}"/>
+
+        <TextBlock Grid.Row="6" Grid.Column="0" Text="Код получения" Style="{StaticResource FormLabel}"/>
+        <TextBox x:Name="CodeBox" Grid.Row="6" Grid.Column="1" Style="{StaticResource FormTextBox}"/>
+
+        <TextBlock Grid.Row="7" Grid.Column="0" Text="Статус" Style="{StaticResource FormLabel}"/>
+        <ComboBox x:Name="StatusBox" Grid.Row="7" Grid.Column="1" Height="28" Margin="0,0,0,8"
+                  IsEditable="True"/>
+
+        <Button Grid.Row="8" Grid.Column="1" Content="Сохранить"
+                Style="{StaticResource AccentButton}" HorizontalAlignment="Right"
+                Margin="0,8,0,0" Click="OnSaveClick" IsDefault="True"/>
+    </Grid>
+</Window>
